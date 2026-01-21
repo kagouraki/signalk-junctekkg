@@ -1,0 +1,20 @@
+{
+  "name": "signalk-junctekkg",
+  "version": "1.0.0",
+  "description": "SignalK plugin for Junctek KG-F battery monitor (RS485)",
+  "main": "index.js",
+  "keywords": [
+    "signalk-node-server-plugin",
+    "signalk",
+    "battery",
+    "junctek",
+    "rs485"
+  ],
+  "author": "Koretsis Georgios",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kagouraki/signalk-junctekkg"
+  }
+}
+
