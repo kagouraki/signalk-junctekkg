@@ -55,7 +55,7 @@ module.exports = function (app) {
       const monitorsByAddress = {}
       options.monitors.forEach(m => {
         monitorsByAddress[m.address] = m
-        state[m.address] = { r50: null, r51: null }
+        state[m.address] = { r50: null, r51: null, lastState: null }
       })
 
       const handler = (data) => {
@@ -144,7 +144,10 @@ module.exports = function (app) {
           updates: [{ values }]
         })
 
-        if (notifyEnabled) publishNotification(m.batteryId, stateStr)
+        if (notifyEnabled && s.lastState !== stateStr) {
+          publishNotification(m.batteryId, stateStr)
+          s.lastState = stateStr
+        }
       }
 
       const evaluateState = (s) => {
